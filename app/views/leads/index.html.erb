@@ -1,0 +1,123 @@
+<div class="crm-container">
+
+  <div class="crm-header">
+    <div>
+      <h1>Sales CRM</h1>
+      <p>Lead Management</p>
+    </div>
+
+    <%= link_to "＋ Add Lead", new_lead_path, class: "btn btn-primary" %>
+  </div>
+
+  <div class="lead-filter-section">
+
+  <div>
+    <h2>🔎 Find Leads</h2>
+    <p>Search and filter your customers</p>
+  </div>
+
+  <%= form_with url: leads_path,
+                method: :get,
+                local: true,
+                class: "lead-filter-form" do |form| %>
+
+    <%= form.text_field :search,
+        value: params[:search],
+        placeholder: "Search name, mobile or email...",
+        class: "lead-search" %>
+
+    <%= form.select :status,
+        [["All Status", ""]] + Lead::STATUSES.map { |s| [s, s] },
+        { selected: params[:status] },
+        class: "lead-status-filter" %>
+
+    <%= form.submit "Search",
+        class: "filter-btn" %>
+
+    <%= link_to "Reset",
+        leads_path,
+        class: "reset-btn" %>
+
+  <% end %>
+
+</div>
+
+
+
+
+  <div class="lead-table">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Mobile</th>
+          <th>Product</th>
+          <th>Source</th>
+          <th>Status</th>
+          <th>Assigned To</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <% @leads.each do |lead| %>
+
+          <tr>
+
+            <td>
+              <strong><%= lead.name %></strong>
+            </td>
+
+            <td>
+              <%= lead.mobile %>
+            </td>
+
+            <td>
+              <%= lead.product %>
+            </td>
+
+            <td>
+              <%= lead.source %>
+            </td>
+
+            <td>
+              <span class="status">
+                <%= lead.status.presence || "New" %>
+              </span>
+            </td>
+
+            <td>
+              <%= lead.assigned_to %>
+            </td>
+
+            <td class="actions">
+
+              <%= link_to "View", lead_path(lead) %>
+
+              <%= link_to "Edit", edit_lead_path(lead) %>
+
+              <%= button_to "Delete",
+                  lead_path(lead),
+                  method: :delete,
+                  data: { turbo_confirm: "Delete this lead?" } %>
+
+            </td>
+
+          </tr>
+
+        <% end %>
+
+      </tbody>
+    </table>
+
+    <% if @leads.empty? %>
+      <div class="empty">
+        No leads found.
+      </div>
+    <% end %>
+
+  </div>
+
+</div>

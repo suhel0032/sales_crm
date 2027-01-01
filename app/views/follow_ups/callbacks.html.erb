@@ -1,0 +1,371 @@
+<div class="callback-page">
+
+  <!-- HEADER -->
+  <div class="callback-header">
+
+    <div>
+      <span class="callback-label">SALES CRM</span>
+
+      <h1>📞 Callback Center</h1>
+
+      <p>
+        Manage today's customer callbacks and follow-ups.
+      </p>
+    </div>
+
+    <div class="callback-header-actions">
+
+      <%= link_to "← Dashboard",
+          dashboard_path,
+          class: "callback-btn light" %>
+
+      <%= link_to "＋ Add Follow-up",
+          leads_path,
+          class: "callback-btn primary" %>
+
+    </div>
+
+  </div>
+
+
+  <!-- SUMMARY -->
+  <div class="callback-summary">
+
+    <div class="callback-stat overdue-stat">
+      <div class="callback-stat-icon">🔴</div>
+
+      <div>
+        <p>Overdue</p>
+        <h2><%= @overdue_callbacks.count %></h2>
+      </div>
+    </div>
+
+
+    <div class="callback-stat upcoming-stat">
+      <div class="callback-stat-icon">🟠</div>
+
+      <div>
+        <p>Upcoming</p>
+        <h2><%= @upcoming_callbacks.count %></h2>
+      </div>
+    </div>
+
+
+    <div class="callback-stat total-stat">
+      <div class="callback-stat-icon">📞</div>
+
+      <div>
+        <p>Today's Calls</p>
+        <h2>
+          <%= @overdue_callbacks.count + @upcoming_callbacks.count %>
+        </h2>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- OVERDUE SECTION -->
+  <section class="callback-section overdue-section">
+
+    <div class="callback-section-header">
+
+      <div>
+        <h2>🔴 Overdue Callbacks</h2>
+
+        <p>
+          These customers were supposed to be called earlier.
+        </p>
+      </div>
+
+      <span class="section-count">
+        <%= @overdue_callbacks.count %>
+      </span>
+
+    </div>
+
+
+    <% if @overdue_callbacks.any? %>
+
+      <div class="callback-list">
+
+        <% @overdue_callbacks.each do |follow_up| %>
+
+          <div class="callback-card overdue-card">
+
+            <!-- TIME -->
+            <div class="callback-time">
+
+              <strong>
+                <%= follow_up.follow_up_time.present? ?
+                    follow_up.follow_up_time.strftime("%I:%M") :
+                    "Any" %>
+              </strong>
+
+              <% if follow_up.follow_up_time.present? %>
+                <small>
+                  <%= follow_up.follow_up_time.strftime("%p") %>
+                </small>
+              <% else %>
+                <small>Time</small>
+              <% end %>
+
+            </div>
+
+
+            <!-- CUSTOMER -->
+            <div class="callback-customer">
+
+              <div class="customer-avatar">
+                <%= follow_up.lead.name.first.upcase %>
+              </div>
+
+              <div>
+
+                <h3>
+                  <%= link_to follow_up.lead.name,
+                      lead_path(follow_up.lead) %>
+                </h3>
+
+                <p>
+                  📱 <%= follow_up.lead.mobile %>
+                </p>
+
+                <% if follow_up.lead.product.present? %>
+                  <span class="customer-product">
+                    📦 <%= follow_up.lead.product %>
+                  </span>
+                <% end %>
+
+              </div>
+
+            </div>
+
+
+            <!-- REMARKS -->
+            <div class="callback-remarks">
+
+              <span>Remarks</span>
+
+              <p>
+                <%= follow_up.remarks.presence || "No remarks added" %>
+              </p>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="callback-actions">
+
+              <%= link_to "📞 Call",
+                  "tel:#{follow_up.lead.mobile}",
+                  class: "call-btn" %>
+
+              <%= button_to "✓ Complete",
+                  complete_follow_up_path(follow_up),
+                  method: :patch,
+                  class: "complete-btn" %>
+
+              <%= button_to "✕ Missed",
+                  miss_follow_up_path(follow_up),
+                  method: :patch,
+                  class: "missed-btn" %>
+
+              <%= link_to "Open →",
+                  lead_path(follow_up.lead),
+                  class: "open-btn" %>
+
+            </div>
+
+          </div>
+
+        <% end %>
+
+      </div>
+
+    <% else %>
+
+      <div class="callback-empty">
+
+        <div>🎉</div>
+
+        <h3>No overdue callbacks</h3>
+
+        <p>
+          Great! You are completely up to date.
+        </p>
+
+      </div>
+
+    <% end %>
+
+  </section>
+
+
+
+  <!-- UPCOMING SECTION -->
+  <section class="callback-section upcoming-section">
+
+    <div class="callback-section-header">
+
+      <div>
+        <h2>🟠 Upcoming Callbacks</h2>
+
+        <p>
+          Your upcoming customer calls for today.
+        </p>
+      </div>
+
+      <span class="section-count">
+        <%= @upcoming_callbacks.count %>
+      </span>
+
+    </div>
+
+
+    <% if @upcoming_callbacks.any? %>
+
+      <div class="callback-list">
+
+        <% @upcoming_callbacks.each do |follow_up| %>
+
+          <div class="callback-card upcoming-card">
+
+            <!-- TIME -->
+            <div class="callback-time">
+
+              <% if follow_up.follow_up_time.present? %>
+
+                <strong>
+                  <%= follow_up.follow_up_time.strftime("%I:%M") %>
+                </strong>
+
+                <small>
+                  <%= follow_up.follow_up_time.strftime("%p") %>
+                </small>
+
+              <% else %>
+
+                <strong>Any</strong>
+                <small>Time</small>
+
+              <% end %>
+
+            </div>
+
+
+            <!-- CUSTOMER -->
+            <div class="callback-customer">
+
+              <div class="customer-avatar">
+                <%= follow_up.lead.name.first.upcase %>
+              </div>
+
+              <div>
+
+                <h3>
+                  <%= link_to follow_up.lead.name,
+                      lead_path(follow_up.lead) %>
+                </h3>
+
+                <p>
+                  📱 <%= follow_up.lead.mobile %>
+                </p>
+
+                <% if follow_up.lead.product.present? %>
+
+                  <span class="customer-product">
+                    📦 <%= follow_up.lead.product %>
+                  </span>
+
+                <% end %>
+
+              </div>
+
+            </div>
+
+
+            <!-- REMARKS -->
+            <div class="callback-remarks">
+
+              <span>Remarks</span>
+
+              <p>
+                <%= follow_up.remarks.presence || "No remarks added" %>
+              </p>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="callback-actions">
+
+              <%= link_to "📞 Call",
+                  "tel:#{follow_up.lead.mobile}",
+                  class: "call-btn" %>
+
+              <%= button_to "✓ Complete",
+                  complete_follow_up_path(follow_up),
+                  method: :patch,
+                  class: "complete-btn" %>
+
+              <%= button_to "✕ Missed",
+                  miss_follow_up_path(follow_up),
+                  method: :patch,
+                  class: "missed-btn" %>
+
+              <%= link_to "Open →",
+                  lead_path(follow_up.lead),
+                  class: "open-btn" %>
+
+            </div>
+
+          </div>
+
+        <% end %>
+
+      </div>
+
+    <% else %>
+
+      <div class="callback-empty">
+
+        <div>📅</div>
+
+        <h3>No upcoming callbacks</h3>
+
+        <p>
+          There are no more calls scheduled for today.
+        </p>
+
+      </div>
+
+    <% end %>
+
+  </section>
+
+
+  <!-- FOOTER ACTIONS -->
+  <div class="callback-footer">
+
+    <%= link_to "📋 All Leads",
+        leads_path,
+        class: "footer-btn" %>
+
+    <%= link_to "📅 Follow-up Management",
+        follow_ups_path,
+        class: "footer-btn" %>
+
+    <%= link_to "📊 Lead Pipeline",
+        pipeline_path,
+        class: "footer-btn" %>
+
+  </div>
+
+</div>
+
+
+
+
+
+

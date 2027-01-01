@@ -1,0 +1,245 @@
+<div class="lead-detail-page">
+
+  <!-- HEADER -->
+
+  <div class="lead-detail-header">
+
+    <div class="lead-profile">
+
+      <div class="big-avatar">
+        <%= @lead.name.first.upcase %>
+      </div>
+
+      <div>
+        <span class="detail-label">CUSTOMER LEAD</span>
+
+        <h1><%= @lead.name %></h1>
+
+        <p>
+          📱 <%= @lead.mobile %>
+          <% if @lead.email.present? %>
+            &nbsp; • &nbsp; ✉️ <%= @lead.email %>
+          <% end %>
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="lead-header-actions">
+
+      <%= link_to "✏️ Edit",
+          edit_lead_path(@lead),
+          class: "detail-btn light" %>
+
+      <%= link_to "← Leads",
+          leads_path,
+          class: "detail-btn dark" %>
+
+    </div>
+
+  </div>
+
+
+  <!-- INFORMATION CARDS -->
+
+  <div class="lead-info-grid">
+
+    <div class="lead-info-card blue">
+      <span>📦 Product</span>
+      <strong><%= @lead.product.presence || "Not Added" %></strong>
+    </div>
+
+    <div class="lead-info-card purple">
+      <span>📍 Source</span>
+      <strong><%= @lead.source.presence || "Not Added" %></strong>
+    </div>
+
+    <div class="lead-info-card green">
+      <span>📊 Status</span>
+      <strong><%= @lead.status.presence || "New" %></strong>
+    </div>
+
+    <div class="lead-info-card orange">
+      <span>👤 Assigned To</span>
+
+      <strong>
+        <%= @lead.assigned_to&.name || "Unassigned" %>
+      </strong>
+    </div>
+
+  </div>
+
+
+  <!-- MAIN CONTENT -->
+
+  <div class="lead-content-grid">
+
+
+    <!-- FOLLOW UPS -->
+
+    <div class="lead-section">
+
+      <div class="section-title">
+
+        <div>
+          <h2>📞 Follow-up History</h2>
+          <p>Customer call history</p>
+        </div>
+
+        <%= link_to "＋ Add Follow-up",
+            new_lead_follow_up_path(@lead),
+            class: "add-followup-btn" %>
+
+      </div>
+
+
+      <% if @follow_ups.any? %>
+
+        <div class="follow-history">
+
+          <% @follow_ups.each do |follow_up| %>
+
+            <div class="history-item">
+
+              <div class="history-date">
+
+                <strong>
+                  <%= follow_up.follow_up_date&.strftime("%d") %>
+                </strong>
+
+                <span>
+                  <%= follow_up.follow_up_date&.strftime("%b") %>
+                </span>
+
+              </div>
+
+
+              <div class="history-content">
+
+                <div class="history-top">
+
+                  <span class="history-status">
+                    <%= follow_up.call_status %>
+                  </span>
+
+                  <% if follow_up.follow_up_time.present? %>
+                    <small>
+                      ⏰
+                      <%= follow_up.follow_up_time.strftime("%I:%M %p") %>
+                    </small>
+                  <% end %>
+
+                </div>
+
+
+                <p>
+                  <%= follow_up.remarks.presence ||
+                      "No remarks added." %>
+                </p>
+
+
+                <div class="history-actions">
+
+                  <%= link_to "✏️ Edit",
+                      edit_lead_follow_up_path(@lead, follow_up),
+                      class: "history-edit-btn" %>
+
+                  <%= button_to "🗑 Delete",
+                      lead_follow_up_path(@lead, follow_up),
+                      method: :delete,
+                      class: "history-delete-btn",
+                      data: {
+                        turbo_confirm: "Delete this follow-up?"
+                      } %>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          <% end %>
+
+        </div>
+
+      <% else %>
+
+        <div class="empty-history">
+
+          <div>📅</div>
+
+          <h3>No follow-ups yet</h3>
+
+          <p>
+            Add the first follow-up for this customer.
+          </p>
+
+          <%= link_to "＋ Add Follow-up",
+              new_lead_follow_up_path(@lead),
+              class: "add-followup-btn" %>
+
+        </div>
+
+      <% end %>
+
+    </div>
+
+
+    <!-- CUSTOMER DETAILS -->
+
+    <div class="lead-section customer-details">
+
+      <div class="section-title">
+
+        <div>
+          <h2>👤 Customer Details</h2>
+          <p>Lead information</p>
+        </div>
+
+      </div>
+
+
+      <div class="detail-row">
+        <span>Full Name</span>
+        <strong><%= @lead.name %></strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Mobile</span>
+        <strong><%= @lead.mobile %></strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Email</span>
+        <strong>
+          <%= @lead.email.presence || "—" %>
+        </strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Product</span>
+        <strong>
+          <%= @lead.product.presence || "—" %>
+        </strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Source</span>
+        <strong>
+          <%= @lead.source.presence || "—" %>
+        </strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Created</span>
+        <strong>
+          <%= @lead.created_at.strftime("%d %b %Y") %>
+        </strong>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

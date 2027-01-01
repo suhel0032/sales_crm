@@ -1,0 +1,134 @@
+<div class="pipeline-page">
+
+  <div class="pipeline-header">
+    <div>
+      <span class="pipeline-label">SALES CRM</span>
+      <h1>📊 Lead Pipeline</h1>
+      <p>Track your customers from new lead to conversion.</p>
+    </div>
+
+    <div class="pipeline-actions">
+      <%= link_to "＋ Add Lead",
+          new_lead_path,
+          class: "pipeline-btn primary" %>
+
+      <%= link_to "← All Leads",
+          leads_path,
+          class: "pipeline-btn light" %>
+    </div>
+  </div>
+
+
+  <div class="pipeline-board">
+
+    <% Lead::STATUSES.each do |status| %>
+
+      <% status_leads = @leads.select { |lead| lead.status == status } %>
+
+      <div class="pipeline-column status-<%= status.parameterize %>"
+        data-status="<%= status %>">
+
+        <div class="pipeline-column-header">
+
+          <div>
+            <h2><%= status %></h2>
+
+            <span>
+              <%= status_leads.count %>
+              lead<%= "s" unless status_leads.count == 1 %>
+            </span>
+          </div>
+
+        </div>
+
+
+        <div class="pipeline-leads">
+
+          <% if status_leads.any? %>
+
+            <% status_leads.each do |lead| %>
+
+              <div class="pipeline-card"draggable="true"data-lead-id="<%= lead.id %>">
+
+                <div class="pipeline-card-top">
+
+                  <div class="lead-avatar">
+                    <%= lead.name.first.upcase %>
+                  </div>
+
+                  <div class="lead-info">
+
+                    <h3>
+                      <%= link_to lead.name,
+                          lead_path(lead) %>
+                    </h3>
+
+                    <p>
+                      📱 <%= lead.mobile %>
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <div class="pipeline-details">
+
+                  <% if lead.product.present? %>
+                    <span>📦 <%= lead.product %></span>
+                  <% end %>
+
+                  <% if lead.source.present? %>
+                    <span>📍 <%= lead.source %></span>
+                  <% end %>
+
+                </div>
+
+
+                <div class="pipeline-card-footer">
+
+                  <%= form_with url: update_lead_status_path(lead),
+                                method: :patch,
+                                local: true,
+                                class: "status-form" do |form| %>
+
+                    <%= form.select :status,
+                        Lead::STATUSES,
+                        { selected: lead.status },
+                        {
+                          class: "status-select",
+                          onchange: "this.form.submit();"
+                        } %>
+
+                  <% end %>
+
+                  <%= link_to "Open Lead →",
+                      lead_path(lead),
+                      class: "pipeline-open" %>
+
+                </div>
+
+
+              </div>
+
+            <% end %>
+
+          <% else %>
+
+            <div class="pipeline-empty">
+              <span>📭</span>
+              <p>No leads</p>
+            </div>
+
+          <% end %>
+
+        </div>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+</div>
+

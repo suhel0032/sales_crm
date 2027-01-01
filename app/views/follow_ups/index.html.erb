@@ -1,0 +1,185 @@
+<div class="followups-page">
+
+  <div class="followups-header">
+    <div>
+      <span class="page-label">SALES CRM</span>
+      <h1>📞 Follow-ups</h1>
+      <p>Manage all customer follow-ups and calls.</p>
+    </div>
+
+    <div class="followups-actions">
+      <%= link_to "← Dashboard",
+          dashboard_path,
+          class: "btn btn-light" %>
+
+      <%= link_to "📊 Pipeline",
+          pipeline_path,
+          class: "btn btn-dark" %>
+
+      <%= link_to "📞 Callback Center",
+          callbacks_path,
+          class: "btn btn-primary" %>
+    </div>
+  </div>
+
+
+  <div class="followups-card">
+
+    <div class="table-header">
+      <h2>All Follow-ups</h2>
+
+      <span>
+        <%= @follow_ups.count %> Follow-ups
+      </span>
+    </div>
+
+
+    <% if @follow_ups.any? %>
+
+      <div class="table-wrapper">
+
+        <table class="followups-table">
+
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Lead</th>
+              <th>Executive</th>
+              <th>Status</th>
+              <th>Remarks</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <% @follow_ups.each do |follow_up| %>
+
+              <tr>
+
+                <!-- DATE -->
+                <td>
+                  <strong>
+                    <%= follow_up.follow_up_date&.strftime("%d %b %Y") || "—" %>
+                  </strong>
+                </td>
+
+
+                <!-- TIME -->
+                <td>
+                  <% if follow_up.follow_up_time.present? %>
+                    <span class="time-badge">
+                      <%= follow_up.follow_up_time.strftime("%I:%M %p") %>
+                    </span>
+                  <% else %>
+                    <span>Any Time</span>
+                  <% end %>
+                </td>
+
+
+                <!-- LEAD -->
+                <td>
+
+                  <div class="lead-cell">
+
+                    <div class="lead-avatar">
+                      <%= follow_up.lead.name.first.upcase %>
+                    </div>
+
+                    <div>
+                      <%= link_to follow_up.lead.name,
+                          lead_path(follow_up.lead),
+                          class: "lead-name" %>
+
+                      <small>
+                        📱 <%= follow_up.lead.mobile %>
+                      </small>
+                    </div>
+
+                  </div>
+
+                </td>
+
+
+                <!-- EXECUTIVE -->
+                <td>
+                  <%= follow_up.lead.assigned_to&.name || "Unassigned" %>
+                </td>
+
+
+                <!-- STATUS -->
+                <td>
+
+                  <% status_class =
+                       case follow_up.call_status
+                       when "Completed"
+                         "status-completed"
+                       when "Missed"
+                         "status-missed"
+                       when "Call Back"
+                         "status-callback"
+                       else
+                         "status-pending"
+                       end
+                  %>
+
+                  <span class="status-badge <%= status_class %>">
+                    <%= follow_up.call_status.presence || "Pending" %>
+                  </span>
+
+                </td>
+
+
+                <!-- REMARKS -->
+                <td>
+                  <span class="remarks-text">
+                    <%= follow_up.remarks.presence || "No remarks" %>
+                  </span>
+                </td>
+
+
+                <!-- ACTION -->
+                <td>
+
+                  <%= link_to "Open →",
+                      lead_path(follow_up.lead),
+                      class: "action-btn" %>
+
+                </td>
+
+              </tr>
+
+            <% end %>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    <% else %>
+
+      <div class="empty-followups">
+
+        <div class="empty-icon">
+          📅
+        </div>
+
+        <h2>No Follow-ups</h2>
+
+        <p>
+          There are no follow-ups available right now.
+        </p>
+
+        <%= link_to "＋ Add Follow-up",
+            leads_path,
+            class: "btn btn-primary" %>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+</div>

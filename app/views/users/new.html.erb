@@ -1,0 +1,40 @@
+<div class="form-container">
+
+  <h1>Add Sales Executive</h1>
+
+  <%= form_with model: @user do |f| %>
+
+    <div class="form-group">
+      <%= f.label :name, "Name" %>
+      <%= f.text_field :name, placeholder: "Enter name" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :email, "Email" %>
+      <%= f.email_field :email, placeholder: "Enter email" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password, "Password" %>
+      <%= f.password_field :password %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password_confirmation, "Confirm Password" %>
+      <%= f.password_field :password_confirmation %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :role, "Role" %>
+
+      <%= f.select :role,
+          ["admin", "sales"],
+          { prompt: "Select Role" } %>
+    </div>
+
+    <%= f.submit "Create User",
+        class: "btn btn-primary" %>
+
+  <% end %>
+
+</div>

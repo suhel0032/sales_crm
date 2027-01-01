@@ -1,0 +1,148 @@
+<div class="follow-up-page">
+
+  <div class="follow-up-header">
+    <div>
+      <span class="page-label">FOLLOW-UP MANAGEMENT</span>
+
+      <h1>✏️ Edit Follow-up</h1>
+
+      <p>
+        Update follow-up for
+        <strong><%= @follow_up.lead.name %></strong>
+      </p>
+    </div>
+
+    <%= link_to "← Back to Lead",
+        lead_path(@follow_up.lead),
+        class: "btn btn-light" %>
+  </div>
+
+
+  <div class="follow-up-card">
+
+    <!-- CUSTOMER -->
+
+    <div class="customer-preview">
+
+      <div class="customer-avatar">
+        <%= @follow_up.lead.name.first.upcase %>
+      </div>
+
+      <div>
+        <h2>
+          <%= @follow_up.lead.name %>
+        </h2>
+
+        <p>
+          📱 <%= @follow_up.lead.mobile %>
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <%= form_with model: [@follow_up.lead, @follow_up] do |form| %>
+
+      <div class="form-grid">
+
+        <!-- DATE -->
+
+        <div class="form-group">
+
+          <%= form.label :follow_up_date,
+              "Follow-up Date" %>
+
+          <%= form.date_field :follow_up_date,
+              class: "form-control",
+              required: true %>
+
+        </div>
+
+
+        <!-- TIME -->
+
+        <div class="form-group">
+
+          <%= form.label :follow_up_time,
+              "Follow-up Time" %>
+
+          <%= form.time_field :follow_up_time,
+              class: "form-control" %>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="form-group">
+
+          <%= form.label :call_status,
+              "Call Status" %>
+
+          <%= form.select :call_status,
+
+              [
+                "Pending",
+                "Completed",
+                "Missed",
+                "Interested",
+                "Not Interested"
+              ],
+
+              {},
+
+              class: "form-control" %>
+
+        </div>
+
+
+        <!-- NEXT FOLLOW UP -->
+
+        <div class="form-group">
+
+          <%= form.label :next_follow_up_date,
+              "Next Follow-up Date" %>
+
+          <%= form.date_field :next_follow_up_date,
+              class: "form-control" %>
+
+        </div>
+
+      </div>
+
+
+      <!-- REMARKS -->
+
+      <div class="form-group">
+
+        <%= form.label :remarks,
+            "Call Remarks" %>
+
+        <%= form.text_area :remarks,
+            rows: 5,
+            placeholder: "Customer se kya baat hui?",
+            class: "form-control" %>
+
+      </div>
+
+
+      <!-- BUTTONS -->
+
+      <div class="form-actions">
+
+        <%= link_to "Cancel",
+            lead_path(@follow_up.lead),
+            class: "btn btn-light" %>
+
+        <%= form.submit "💾 Update Follow-up",
+            class: "btn btn-success" %>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+</div>

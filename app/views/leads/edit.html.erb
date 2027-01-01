@@ -1,0 +1,43 @@
+<h1>Edit Lead</h1>
+
+<%= form_with model: @lead do |form| %>
+
+  <div>
+    <%= form.label :name, "Customer Name" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :mobile, "Mobile" %>
+    <%= form.text_field :mobile %>
+  </div>
+
+  <div>
+    <%= form.label :email, "Email" %>
+    <%= form.email_field :email %>
+  </div>
+
+  <div>
+    <%= form.label :product, "Product" %>
+    <%= form.text_field :product %>
+  </div>
+
+  <div>
+    <%= form.label :status, "Status" %>
+
+    <%= form.select :status, Lead::STATUSES %>
+  </div>
+
+  <div>
+    <%= form.label :assigned_to_id, "Assign Sales Executive" %>
+
+    <%= form.collection_select :assigned_to_id,
+        @users,
+        :id,
+        :name,
+        { include_blank: "Unassigned" } %>
+  </div>
+
+  <%= form.submit "Update Lead" %>
+
+<% end %>
