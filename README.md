@@ -1,24 +1,20 @@
-# README
+# Sales CRM
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A personal loan sales CRM built with Ruby on Rails for managing leads,
+follow-ups, callbacks and the sales pipeline.
 
-Things you may want to cover:
+## Features
+- Login with roles (Admin and ARO)
+- Lead management
+- Follow-up tracking
+- Dashboard and sales pipeline view
+- Logout
 
-* Ruby version
+## Tech Stack
+- Ruby on Rails 7.1
+- SQLite (development)
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## Run Locally
+bundle install
+bin/rails db:setup
+bin/rails server
